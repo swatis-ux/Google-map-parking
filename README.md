@@ -102,7 +102,6 @@ Google-map-parking/
 │   └── destinations.json   ← searchable landmarks + simulated location
 ├── assets/                 ← favicon, future icons and Lottie files
 └── docs/
-    ├── project-brief.md    ← assignment brief, research, competitors
     ├── design-decisions.md ← every design decision and who made it
     └── iteration-log.md    ← what changed in each iteration
 ```
