@@ -86,6 +86,9 @@
 }
 .pill.is-full .p-glyph { background: var(--pill-full-text); color: var(--pill-full-bg); }
 .pill.is-full .pill__dot { display: none; }
+
+/* Outside the chosen radius: still on the map, but quieter */
+.pill.is-outside:not(.is-hidden):not(.is-hover):not(.is-selected):not(.is-entering) { opacity: 0.55; }
 .pill.is-full .pill__full { display: inline; }
 .pill.is-full .pill__full::before { content: "· "; }
 .pill.is-full.is-free .pill__price { color: inherit; }

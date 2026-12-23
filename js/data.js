@@ -96,6 +96,7 @@ export function toItem(lot, vehicle, destCoords) {
     price: info.price_per_hour,
     isFree: info.price_per_hour === 0,
     status: availabilityStatus(info, lot.availability_source),
+    straightMeters: straight,
     walkMeters,
     walkMin: Math.max(1, Math.round(walkMeters / WALK_METERS_PER_MIN)),
   };
@@ -131,13 +132,27 @@ export const SORTS = {
   spaces:   { label: 'Most spaces', fn: (a, b) => (b.info.available ?? -1) - (a.info.available ?? -1) || a.walkMeters - b.walkMeters },
 };
 
-/** All items for the current state: vehicle → filters → sort. */
+/* ---------- Search radius (edit the choices here) ---------- */
+export const RADII = [1000, 1500, 2000];   // metres, straight line from the destination
+export const DEFAULT_RADIUS = 1000;
+
+export function radiusText(m) {
+  return `${m / 1000} km`;
+}
+
+/**
+ * Items for the current state: vehicle → filters → sort.
+ *   all     → every matching lot in Delhi (drawn on the map)
+ *   inRange → only those within the chosen radius (shown in the list)
+ */
 export function deriveItems(lots, state) {
-  return lots
+  const all = lots
     .map((lot) => toItem(lot, state.vehicle, state.destination.coords))
     .filter(Boolean)
     .filter((item) => matchesFilters(item, state.filters))
     .sort(SORTS[state.sort].fn);
+  all.forEach((item) => { item.inRange = item.straightMeters <= state.radius; });
+  return { all, inRange: all.filter((item) => item.inRange) };
 }
 
 /* ---------- Formatting ---------- */

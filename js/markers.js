@@ -1,8 +1,9 @@
 /* =====================================================================
    PRICE PILL MARKERS
-   One HTML marker per parking lot. A pill is visible only when:
+   One HTML marker per parking lot near the view. A pill is visible only when:
      1. the lot passes the current filters, and
      2. the lot is not hidden inside a cluster at this zoom level.
+   Lots outside the chosen radius are drawn faded (.is-outside).
    Pills shrink/fade out instead of disappearing abruptly.
    ===================================================================== */
 
@@ -10,9 +11,12 @@ import { maplibregl, unclusteredIds } from './map.js';
 import { priceText, STATUS_TEXT, VEHICLES } from './data.js';
 
 export function createPillLayer(map, { onSelect, onHover }) {
-  const pills = new Map();       // id → { marker, anchor, pill, visible }
-  let filteredIds = new Set();
+  const pills = new Map();       // id → { marker, anchor, pill, visible }  (only lots near the view)
+  let itemsById = new Map();     // every lot that passes the filters
+  let currentVehicle = 'car';
   let rankById = new Map();      // nearest first, used to stagger the pop-in
+  let hoverId = null;
+  let selectedId = null;
 
   function ensurePill(item) {
     if (pills.has(item.id)) return pills.get(item.id);
@@ -45,6 +49,7 @@ export function createPillLayer(map, { onSelect, onHover }) {
     pill.classList.toggle('is-full', status === 'full');
     pill.classList.toggle('is-unknown', status === 'unknown');
     pill.classList.toggle('is-free', item.isFree);
+    pill.classList.toggle('is-outside', !item.inRange);
     const price = item.isFree ? 'Free' : `${priceText(item.price)}<small>/hr</small>`;
     pill.innerHTML =
       `<span class="p-glyph" aria-hidden="true">P</span>` +
@@ -76,41 +81,67 @@ export function createPillLayer(map, { onSelect, onHover }) {
     entry.pill.tabIndex = -1;
   }
 
-  /** Called when the filtered list changes (filters, vehicle, destination). */
+  /** Called when the filtered list changes (filters, vehicle, destination, radius). */
   function update(items, vehicle) {
-    filteredIds = new Set(items.map((i) => i.id));
+    itemsById = new Map(items.map((i) => [i.id, i]));
+    currentVehicle = vehicle;
     rankById = new Map([...items].sort((a, b) => a.walkMeters - b.walkMeters).map((it, i) => [it.id, i]));
-    items.forEach((item) => paint(ensurePill(item), item, vehicle));
-    // Anything filtered out hides right away; the rest waits for cluster info
-    pills.forEach((entry, id) => { if (!filteredIds.has(id)) hide(entry); });
+    // Repaint pills that already exist; anything filtered out hides right away
+    pills.forEach((entry, id) => {
+      const item = itemsById.get(id);
+      if (item) paint(entry, item, vehicle);
+      else hide(entry);
+    });
     refresh();
   }
 
-  /** Called after the map moves or the clustered source updates. */
+  /**
+   * Called after the map moves or the clustered source updates.
+   * Pills are only created for lots drawn as single points near the view,
+   * so a city-wide dataset stays fast. Pills that leave are removed.
+   */
   function refresh() {
     const singles = unclusteredIds(map);
     if (!singles) return;
-    pills.forEach((entry, id) => {
-      if (filteredIds.has(id) && singles.has(id)) show(entry, id);
-      else hide(entry);
+    singles.forEach((id) => {
+      const item = itemsById.get(id);
+      if (!item) return;
+      const isNew = !pills.has(id);
+      const entry = ensurePill(item);
+      if (isNew) {
+        paint(entry, item, currentVehicle);
+        applyHoverSelected(entry, id);
+      }
+      show(entry, id);
     });
+    pills.forEach((entry, id) => {
+      if (singles.has(id) && itemsById.has(id)) return;
+      hide(entry);
+      clearTimeout(entry.removeTimer);
+      entry.removeTimer = setTimeout(() => {
+        if (entry.visible || id === selectedId) return;
+        entry.marker.remove();
+        pills.delete(id);
+      }, 400);
+    });
+  }
+
+  function applyHoverSelected(e, id) {
+    e.pill.classList.toggle('is-hover', id === hoverId);
+    e.anchor.classList.toggle('is-raised', id === hoverId);
+    e.pill.classList.toggle('is-selected', id === selectedId);
+    e.pill.setAttribute('aria-pressed', String(id === selectedId));
+    e.anchor.classList.toggle('is-top', id === selectedId);
   }
 
   function setHover(id) {
-    pills.forEach((e, key) => {
-      const on = key === id;
-      e.pill.classList.toggle('is-hover', on);
-      e.anchor.classList.toggle('is-raised', on);
-    });
+    hoverId = id;
+    pills.forEach(applyHoverSelected);
   }
 
   function setSelected(id) {
-    pills.forEach((e, key) => {
-      const on = key === id;
-      e.pill.classList.toggle('is-selected', on);
-      e.pill.setAttribute('aria-pressed', String(on));
-      e.anchor.classList.toggle('is-top', on);
-    });
+    selectedId = id;
+    pills.forEach(applyHoverSelected);
   }
 
   map.on('moveend', refresh);

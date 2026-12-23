@@ -7,7 +7,7 @@
 import { $, isDesktop, toast } from './ui.js';
 import { state, setState, subscribe } from './state.js';
 import { loadData, deriveItems } from './data.js';
-import { createMap, setParkingData, setMapTheme, flyTo, easeTo, setDestinationMarker, setMeMarker } from './map.js';
+import { createMap, setParkingData, setMapTheme, flyTo, easeTo, setDestinationMarker, setMeMarker, setRadiusCircle, fitRadius } from './map.js';
 import { createPillLayer } from './markers.js';
 import { renderList, renderSkeleton, setListHover, setListSelected } from './list.js';
 import { renderDetails } from './details.js';
@@ -92,15 +92,19 @@ async function main() {
   /* ---------- 4. Redraw on state change ---------- */
   let lastKey = '';
   function render(s, prev = {}) {
-    const key = JSON.stringify([s.destination.id, s.vehicle, s.filters, s.sort]);
+    const key = JSON.stringify([s.destination.id, s.vehicle, s.filters, s.sort, s.radius]);
     const dataChanged = key !== lastKey;
 
     if (dataChanged) {
       lastKey = key;
-      items = deriveItems(lots, s);
+      const derived = deriveItems(lots, s);
+      items = derived.all;                 // map: every matching lot in Delhi
       setParkingData(map, items);
+      setRadiusCircle(map, s.destination.coords, s.radius);
       pills.update(items, s.vehicle);
-      renderList(items, s, {
+      // Changing the radius frames the whole circle so the change is visible
+      if (prev.radius && s.radius !== prev.radius) fitRadius(map, s.destination.coords, s.radius);
+      renderList(derived.inRange, s, {     // list: only lots within the radius
         onSelect: selectLot,
         onHover: (id) => setState({ hoveredId: id }),
       });

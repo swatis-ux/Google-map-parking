@@ -13,6 +13,9 @@ export { maplibregl };
 /* Pills appear (and clusters break apart) from this zoom level up. */
 export const CLUSTER_MAX_ZOOM = 15;
 
+/* The map can't be panned far outside Delhi, where there is no data. [west, south], [east, north] */
+const STUDY_BOUNDS = [[76.80, 28.30], [77.55, 28.95]];
+
 export async function createMap(container, { center, zoom, theme }) {
   const style = await fetch(STYLE_URL).then((r) => r.json());
   themeStyleJson(style, PALETTES[theme]);
@@ -22,8 +25,9 @@ export async function createMap(container, { center, zoom, theme }) {
     style,
     center,
     zoom,
-    minZoom: 11,
+    minZoom: 10,
     maxZoom: 19,
+    maxBounds: STUDY_BOUNDS,
     dragRotate: false,
     pitchWithRotate: false,
     touchPitch: false,
@@ -41,6 +45,21 @@ export async function createMap(container, { center, zoom, theme }) {
 
 /* ---------- Clustered parking source (zoomed-out view) ---------- */
 function addParkingLayers(map, p) {
+  // Search radius: a soft tinted disc with a dashed edge, drawn under the parking
+  map.addSource('radius', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({
+    id: 'radius-fill',
+    type: 'fill',
+    source: 'radius',
+    paint: { 'fill-color': p.cluster, 'fill-opacity': p.radiusFillOpacity, 'fill-opacity-transition': { duration: 300 } },
+  });
+  map.addLayer({
+    id: 'radius-line',
+    type: 'line',
+    source: 'radius',
+    paint: { 'line-color': p.cluster, 'line-width': 1.5, 'line-dasharray': [3, 2], 'line-opacity': 0.8 },
+  });
+
   map.addSource('lots', {
     type: 'geojson',
     data: { type: 'FeatureCollection', features: [] },
@@ -116,6 +135,39 @@ export function setMapTheme(map, theme) {
   map.setPaintProperty('lot-clusters', 'circle-color', p.cluster);
   map.setPaintProperty('lot-clusters', 'circle-stroke-color', p.clusterStroke);
   map.setPaintProperty('lot-cluster-count', 'text-color', p.clusterText);
+  map.setPaintProperty('radius-fill', 'fill-color', p.cluster);
+  map.setPaintProperty('radius-fill', 'fill-opacity', p.radiusFillOpacity);
+  map.setPaintProperty('radius-line', 'line-color', p.cluster);
+}
+
+/* ---------- Search radius circle ---------- */
+function circlePolygon([lng, lat], meters, steps = 96) {
+  const ring = [];
+  const dLat = meters / 111320;
+  const dLng = meters / (111320 * Math.cos((lat * Math.PI) / 180));
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * 2 * Math.PI;
+    ring.push([lng + dLng * Math.cos(a), lat + dLat * Math.sin(a)]);
+  }
+  return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: {} };
+}
+
+export function setRadiusCircle(map, center, meters) {
+  map.getSource('radius').setData({ type: 'FeatureCollection', features: [circlePolygon(center, meters)] });
+}
+
+/** Zoom so the whole radius circle fits in the visible area. */
+export function fitRadius(map, center, meters) {
+  const ring = circlePolygon(center, meters, 4).geometry.coordinates[0];
+  const lngs = ring.map((c) => c[0]);
+  const lats = ring.map((c) => c[1]);
+  // fitBounds adds its padding on top of the map's stored padding (the panel),
+  // so set the panel padding first and only ask for a small margin here.
+  map.setPadding(mapPadding());
+  map.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], {
+    padding: 16,
+    duration: prefersReducedMotion() ? 0 : 700,
+  });
 }
 
 /* ---------- Camera ---------- */

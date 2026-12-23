@@ -122,7 +122,9 @@ export function renderDetails(item, state, { onBack, onClose }) {
       ${facilities}
     </div>
 
-    <p class="details__foot">Sample data for a student concept prototype. Prices and availability are not real.</p>
+    <p class="details__foot">${lot.osm
+      ? `Location from <a href="${escapeHtml(lot.osm)}" target="_blank" rel="noopener">OpenStreetMap</a>. Prices, availability and facilities are sample data for a student concept prototype.`
+      : 'Sample data for a student concept prototype. Prices and availability are not real.'}</p>
   `;
 
   // Animate the availability meter from 0 to its value

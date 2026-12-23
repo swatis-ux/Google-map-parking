@@ -1,0 +1,652 @@
+{
+  "type": "FeatureCollection",
+  "_comment": "SAMPLE DATA for a student prototype. Locations follow OpenStreetMap parking areas around Connaught Place, New Delhi. Names, prices, capacities and availability are illustrative, not real. Coordinates are [longitude, latitude]. 'available: null' means availability is unknown.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.21789, 28.63130] },
+      "properties": {
+        "id": "cp-01",
+        "name": "Palika Underground Parking",
+        "address": "Palika Bazaar, Radial Road 1, Connaught Place",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "underground",
+        "vehicles": {
+          "car": { "price_per_hour": 20, "daily_max": 200, "capacity": 820, "available": 112 },
+          "two_wheeler": { "price_per_hour": 10, "daily_max": 80, "capacity": 300, "available": 46 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 2,
+        "hours": "8 AM – 12 AM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": 2.1,
+        "facilities": ["covered", "security", "accessible", "ev_charging"],
+        "payment": ["upi", "fastag", "cash"],
+        "booking": false,
+        "entrance": [77.21826, 28.63098],
+        "note": "Entry ramp is on the Janpath side of Palika Bazaar."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22121, 28.63244] },
+      "properties": {
+        "id": "cp-02",
+        "name": "Inner Circle E-Block Parking",
+        "address": "E Block, Inner Circle, Connaught Place",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 20, "daily_max": 160, "capacity": 90, "available": 31 },
+          "two_wheeler": { "price_per_hour": 10, "daily_max": 60, "capacity": 40, "available": 12 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 4,
+        "hours": "8 AM – 11 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["security"],
+        "payment": ["upi", "cash"],
+        "booking": false,
+        "entrance": [77.22105, 28.63258],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22080, 28.63182] },
+      "properties": {
+        "id": "cp-03",
+        "name": "Inner Circle F-Block Parking",
+        "address": "F Block, Inner Circle, Connaught Place",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 20, "daily_max": 160, "capacity": 70, "available": 0 },
+          "two_wheeler": { "price_per_hour": 10, "daily_max": 60, "capacity": 30, "available": 0 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 1,
+        "hours": "8 AM – 11 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["security"],
+        "payment": ["upi", "cash"],
+        "booking": false,
+        "entrance": [77.22066, 28.63196],
+        "note": "Usually full between 6 PM and 9 PM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22042, 28.63160] },
+      "properties": {
+        "id": "cp-04",
+        "name": "Inner Circle G-Block Parking",
+        "address": "G Block, Inner Circle, Connaught Place",
+        "operator_type": "private",
+        "operator": "CP Parking Services",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 30, "daily_max": 240, "capacity": 60, "available": 4 },
+          "two_wheeler": { "price_per_hour": 15, "daily_max": 90, "capacity": 25, "available": 3 }
+        },
+        "availability_source": "estimated",
+        "updated_min_ago": 15,
+        "hours": "9 AM – 11 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": [],
+        "payment": ["upi", "cash"],
+        "booking": false,
+        "entrance": [77.22030, 28.63172],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22145, 28.63129] },
+      "properties": {
+        "id": "cp-05",
+        "name": "Radial Road 5 Two-Wheeler Bay",
+        "address": "Radial Road 5, Connaught Place",
+        "operator_type": "private",
+        "operator": "Metro Park Co.",
+        "lot_type": "street",
+        "vehicles": {
+          "two_wheeler": { "price_per_hour": 10, "daily_max": 50, "capacity": 60, "available": 22 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 3,
+        "hours": "8 AM – 10 PM",
+        "open_24h": false,
+        "time_limit": "3 hours",
+        "height_limit_m": null,
+        "facilities": [],
+        "payment": ["upi", "cash"],
+        "booking": false,
+        "entrance": [77.22145, 28.63129],
+        "note": "Two-wheelers only."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.21816, 28.62871] },
+      "properties": {
+        "id": "cp-06",
+        "name": "Janpath Lane Parking",
+        "address": "Janpath Lane, near Janpath Market",
+        "operator_type": "private",
+        "operator": "UrbanPark",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 40, "daily_max": 300, "capacity": 80, "available": 27 },
+          "two_wheeler": { "price_per_hour": 20, "daily_max": 100, "capacity": 40, "available": 18 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 5,
+        "hours": "Open 24 hours",
+        "open_24h": true,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["security", "open_24h"],
+        "payment": ["upi", "card", "cash"],
+        "booking": true,
+        "entrance": [77.21830, 28.62886],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.21634, 28.63234] },
+      "properties": {
+        "id": "cp-07",
+        "name": "Outer Circle N-Block Street Parking",
+        "address": "N Block, Outer Circle, Connaught Place",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "street",
+        "vehicles": {
+          "car": { "price_per_hour": 20, "daily_max": null, "capacity": 45, "available": null },
+          "two_wheeler": { "price_per_hour": 10, "daily_max": null, "capacity": 30, "available": null }
+        },
+        "availability_source": "unknown",
+        "updated_min_ago": null,
+        "hours": "8 AM – 11 PM",
+        "open_24h": false,
+        "time_limit": "2 hours",
+        "height_limit_m": null,
+        "facilities": [],
+        "payment": ["cash", "upi"],
+        "booking": false,
+        "entrance": [77.21634, 28.63234],
+        "note": "Pay the attendant on the street."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22076, 28.63413] },
+      "properties": {
+        "id": "cp-08",
+        "name": "Middle Circle Free Street Parking",
+        "address": "Middle Circle, Connaught Place",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "street",
+        "vehicles": {
+          "car": { "price_per_hour": 0, "daily_max": null, "capacity": 30, "available": 3 },
+          "two_wheeler": { "price_per_hour": 0, "daily_max": null, "capacity": 25, "available": 9 }
+        },
+        "availability_source": "estimated",
+        "updated_min_ago": 20,
+        "hours": "Open 24 hours",
+        "open_24h": true,
+        "time_limit": "1 hour",
+        "height_limit_m": null,
+        "facilities": ["open_24h"],
+        "payment": [],
+        "booking": false,
+        "entrance": [77.22076, 28.63413],
+        "note": "Free, but limited to 1 hour."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22111, 28.63271] },
+      "properties": {
+        "id": "cp-09",
+        "name": "Outer Circle K-Block Parking",
+        "address": "K Block, Outer Circle, Connaught Place",
+        "operator_type": "private",
+        "operator": "UrbanPark",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 50, "daily_max": 350, "capacity": 55, "available": 19 },
+          "two_wheeler": { "price_per_hour": 20, "daily_max": 120, "capacity": 20, "available": 8 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 2,
+        "hours": "9 AM – 12 AM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["security", "accessible"],
+        "payment": ["upi", "card", "fastag"],
+        "booking": true,
+        "entrance": [77.22098, 28.63284],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22278, 28.63081] },
+      "properties": {
+        "id": "cp-10",
+        "name": "Barakhamba Lane Free Parking",
+        "address": "Barakhamba Lane, Connaught Place",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 0, "daily_max": null, "capacity": 40, "available": 0 },
+          "two_wheeler": { "price_per_hour": 0, "daily_max": null, "capacity": 20, "available": 2 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 6,
+        "hours": "8 AM – 10 PM",
+        "open_24h": false,
+        "time_limit": "2 hours",
+        "height_limit_m": null,
+        "facilities": [],
+        "payment": [],
+        "booking": false,
+        "entrance": [77.22264, 28.63090],
+        "note": "Free parking fills up early on weekdays."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22592, 28.62901] },
+      "properties": {
+        "id": "cp-11",
+        "name": "Barakhamba Road Office Parking",
+        "address": "Barakhamba Road, near Barakhamba metro",
+        "operator_type": "private",
+        "operator": "TowerPark",
+        "lot_type": "multilevel",
+        "vehicles": {
+          "car": { "price_per_hour": 60, "daily_max": 400, "capacity": 260, "available": 88 },
+          "two_wheeler": { "price_per_hour": 20, "daily_max": 120, "capacity": 80, "available": 40 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 3,
+        "hours": "7 AM – 11 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": 2.2,
+        "facilities": ["covered", "security", "accessible", "ev_charging"],
+        "payment": ["upi", "card", "fastag"],
+        "booking": true,
+        "entrance": [77.22570, 28.62912],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22140, 28.63347] },
+      "properties": {
+        "id": "cp-12",
+        "name": "Shankar Market Road Parking",
+        "address": "Shankar Market Road, Connaught Place",
+        "operator_type": "private",
+        "operator": "CP Parking Services",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 30, "daily_max": 200, "capacity": 50, "available": 14 },
+          "two_wheeler": { "price_per_hour": 10, "daily_max": 60, "capacity": 30, "available": 11 }
+        },
+        "availability_source": "estimated",
+        "updated_min_ago": 12,
+        "hours": "9 AM – 10 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": [],
+        "payment": ["upi", "cash"],
+        "booking": false,
+        "entrance": [77.22128, 28.63358],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22207, 28.63154] },
+      "properties": {
+        "id": "cp-13",
+        "name": "H-Block Surface Lot",
+        "address": "H Block, Connaught Place",
+        "operator_type": "private",
+        "operator": "Metro Park Co.",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 40, "daily_max": 280, "capacity": 45, "available": 0 },
+          "two_wheeler": { "price_per_hour": 20, "daily_max": 100, "capacity": 20, "available": 0 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 2,
+        "hours": "9 AM – 11 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["security"],
+        "payment": ["upi", "card"],
+        "booking": false,
+        "entrance": [77.22194, 28.63164],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.21689, 28.62850] },
+      "properties": {
+        "id": "cp-14",
+        "name": "Sansad Marg NDMC Parking",
+        "address": "Sansad Marg, near Regal Building",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 20, "daily_max": 160, "capacity": 110, "available": 52 },
+          "two_wheeler": { "price_per_hour": 10, "daily_max": 60, "capacity": 50, "available": 21 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 4,
+        "hours": "8 AM – 11 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["security", "accessible"],
+        "payment": ["upi", "fastag", "cash"],
+        "booking": false,
+        "entrance": [77.21702, 28.62866],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.21323, 28.62736] },
+      "properties": {
+        "id": "cp-15",
+        "name": "Baba Kharak Singh Marg Multi-level Parking",
+        "address": "Baba Kharak Singh Marg, near Hanuman Mandir",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "multilevel",
+        "vehicles": {
+          "car": { "price_per_hour": 20, "daily_max": 200, "capacity": 620, "available": 241 },
+          "two_wheeler": { "price_per_hour": 10, "daily_max": 80, "capacity": 120, "available": 63 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 1,
+        "hours": "Open 24 hours",
+        "open_24h": true,
+        "time_limit": null,
+        "height_limit_m": 2.0,
+        "facilities": ["covered", "security", "accessible", "ev_charging", "open_24h"],
+        "payment": ["upi", "fastag", "card", "cash"],
+        "booking": true,
+        "entrance": [77.21346, 28.62752],
+        "note": "Automated multi-level parking. Lifts to street level."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.21141, 28.62606] },
+      "properties": {
+        "id": "cp-16",
+        "name": "Ashoka Road Premium Parking",
+        "address": "Ashoka Road, Connaught Place",
+        "operator_type": "private",
+        "operator": "TowerPark",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 80, "daily_max": 500, "capacity": 70, "available": 33 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 5,
+        "hours": "8 AM – 10 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["security", "valet"],
+        "payment": ["upi", "card"],
+        "booking": true,
+        "entrance": [77.21160, 28.62620],
+        "note": "Cars only. Valet available."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.20806, 28.63889] },
+      "properties": {
+        "id": "cp-17",
+        "name": "Gole Market Parking",
+        "address": "Peshwa Road, Gole Market",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 10, "daily_max": 80, "capacity": 60, "available": 25 },
+          "two_wheeler": { "price_per_hour": 5, "daily_max": 40, "capacity": 30, "available": 17 }
+        },
+        "availability_source": "estimated",
+        "updated_min_ago": 18,
+        "hours": "8 AM – 10 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": [],
+        "payment": ["cash", "upi"],
+        "booking": false,
+        "entrance": [77.20822, 28.63876],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22347, 28.63361] },
+      "properties": {
+        "id": "cp-18",
+        "name": "Shankar Market Street Parking",
+        "address": "Outer Circle, near Shankar Market",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "street",
+        "vehicles": {
+          "car": { "price_per_hour": 20, "daily_max": null, "capacity": 35, "available": 6 },
+          "two_wheeler": { "price_per_hour": 10, "daily_max": null, "capacity": 30, "available": 10 }
+        },
+        "availability_source": "estimated",
+        "updated_min_ago": 10,
+        "hours": "8 AM – 2 AM",
+        "open_24h": false,
+        "time_limit": "3 hours",
+        "height_limit_m": null,
+        "facilities": [],
+        "payment": ["cash", "upi"],
+        "booking": false,
+        "entrance": [77.22347, 28.63361],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.21909, 28.63393] },
+      "properties": {
+        "id": "cp-19",
+        "name": "Outer Circle M-Block Parking",
+        "address": "M Block, Outer Circle, Connaught Place",
+        "operator_type": "private",
+        "operator": "UrbanPark",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 50, "daily_max": 320, "capacity": 65, "available": 0 },
+          "two_wheeler": { "price_per_hour": 20, "daily_max": 100, "capacity": 25, "available": 5 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 3,
+        "hours": "9 AM – 12 AM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["security"],
+        "payment": ["upi", "card", "fastag"],
+        "booking": true,
+        "entrance": [77.21896, 28.63380],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22296, 28.62665] },
+      "properties": {
+        "id": "cp-20",
+        "name": "Hailey Road Parking",
+        "address": "Hailey Road, near Agrasen ki Baoli",
+        "operator_type": "private",
+        "operator": "GreenSpot EV Parking",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 40, "daily_max": 260, "capacity": 50, "available": 21 },
+          "two_wheeler": { "price_per_hour": 15, "daily_max": 80, "capacity": 20, "available": 9 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 7,
+        "hours": "7 AM – 11 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["ev_charging", "accessible"],
+        "payment": ["upi", "card"],
+        "booking": true,
+        "entrance": [77.22281, 28.62676],
+        "note": "6 EV chargers (sample)."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.20966, 28.62553] },
+      "properties": {
+        "id": "cp-21",
+        "name": "Bangla Sahib Gurudwara Parking",
+        "address": "Ashoka Road, Gate No. 2",
+        "operator_type": "private",
+        "operator": "Gurudwara trust",
+        "lot_type": "underground",
+        "vehicles": {
+          "car": { "price_per_hour": 0, "daily_max": null, "capacity": 400, "available": 132 },
+          "two_wheeler": { "price_per_hour": 0, "daily_max": null, "capacity": 150, "available": 70 }
+        },
+        "availability_source": "estimated",
+        "updated_min_ago": 25,
+        "hours": "Open 24 hours",
+        "open_24h": true,
+        "time_limit": null,
+        "height_limit_m": 2.1,
+        "facilities": ["covered", "security", "accessible", "open_24h"],
+        "payment": [],
+        "booking": false,
+        "entrance": [77.20982, 28.62540],
+        "note": "Free for visitors."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22275, 28.64104] },
+      "properties": {
+        "id": "cp-22",
+        "name": "Minto Road Parking",
+        "address": "Minto Road, north of Connaught Place",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 10, "daily_max": 80, "capacity": 90, "available": 40 },
+          "two_wheeler": { "price_per_hour": 5, "daily_max": 40, "capacity": 40, "available": 22 }
+        },
+        "availability_source": "unknown",
+        "updated_min_ago": null,
+        "hours": "8 AM – 10 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": [],
+        "payment": ["cash"],
+        "booking": false,
+        "entrance": [77.22260, 28.64090],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.22386, 28.63355] },
+      "properties": {
+        "id": "cp-23",
+        "name": "Tolstoy Marg Covered Parking",
+        "address": "Tolstoy Marg, Connaught Place",
+        "operator_type": "private",
+        "operator": "TowerPark",
+        "lot_type": "multilevel",
+        "vehicles": {
+          "car": { "price_per_hour": 60, "daily_max": 420, "capacity": 180, "available": 9 },
+          "two_wheeler": { "price_per_hour": 20, "daily_max": 120, "capacity": 60, "available": 14 }
+        },
+        "availability_source": "live",
+        "updated_min_ago": 2,
+        "hours": "Open 24 hours",
+        "open_24h": true,
+        "time_limit": null,
+        "height_limit_m": 2.1,
+        "facilities": ["covered", "security", "ev_charging", "open_24h"],
+        "payment": ["upi", "card", "fastag"],
+        "booking": true,
+        "entrance": [77.22400, 28.63340],
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.21515, 28.62431] },
+      "properties": {
+        "id": "cp-24",
+        "name": "Jantar Mantar Road Parking",
+        "address": "Jantar Mantar Road, Connaught Place",
+        "operator_type": "government",
+        "operator": "NDMC",
+        "lot_type": "surface",
+        "vehicles": {
+          "car": { "price_per_hour": 20, "daily_max": 160, "capacity": 75, "available": 38 },
+          "two_wheeler": { "price_per_hour": 10, "daily_max": 60, "capacity": 30, "available": 15 }
+        },
+        "availability_source": "estimated",
+        "updated_min_ago": 14,
+        "hours": "8 AM – 10 PM",
+        "open_24h": false,
+        "time_limit": null,
+        "height_limit_m": null,
+        "facilities": ["accessible"],
+        "payment": ["upi", "cash"],
+        "booking": false,
+        "entrance": [77.21528, 28.62445],
+        "note": null
+      }
+    }
+  ]
+}

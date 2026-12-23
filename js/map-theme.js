@@ -32,6 +32,7 @@ export const PALETTES = {
     waterLabel: '#4f86c6',
     cluster: '#1a73e8',
     clusterText: '#ffffff',
+    radiusFillOpacity: 0.07,
     clusterStroke: '#ffffff',
   },
   dark: {
@@ -58,6 +59,7 @@ export const PALETTES = {
     waterLabel: '#6f9ac9',
     cluster: '#8ab4f8',
     clusterText: '#202124',
+    radiusFillOpacity: 0.12,
     clusterStroke: '#202124',
   },
 };

@@ -6,10 +6,17 @@
 
 import { $, $$, icon } from './ui.js';
 import { state, setState, setFilters } from './state.js';
-import { DEFAULT_FILTERS, FACILITIES, SORTS, isDefaultFilters } from './data.js';
+import { DEFAULT_FILTERS, FACILITIES, RADII, SORTS, isDefaultFilters, radiusText } from './data.js';
 
 /* ---------- Menu definitions (edit options here) ---------- */
 const MENUS = {
+  radius: {
+    title: 'Show parking within',
+    kind: 'radio',
+    options: RADII.map((m) => ({ value: String(m), label: radiusText(m) })),
+    get: () => String(state.radius),
+    set: (v) => setState({ radius: Number(v) }),
+  },
   price: {
     title: 'Maximum price per hour',
     kind: 'radio',
@@ -138,6 +145,7 @@ function syncChips() {
   setChip('facilities', f.facilities.length > 0, facLabel);
   setChip('operator', f.operator !== 'any', { any: 'Operator', government: 'Government', private: 'Private' }[f.operator]);
 
+  $('#radius-label').textContent = `Within ${radiusText(state.radius)}`;
   $('#sort-label').textContent = SORTS[state.sort].label;
   $('#chip-clear').hidden = isDefaultFilters(f);
 
@@ -158,6 +166,10 @@ export function initFilters() {
   $('.chip[data-toggle="hideFull"]').addEventListener('click', () => setFilters({ hideFull: !state.filters.hideFull }));
   $('#chip-clear').addEventListener('click', clearFilters);
   $('#empty-clear').addEventListener('click', clearFilters);
+  $('#empty-widen').addEventListener('click', () => {
+    const wider = RADII.find((m) => m > state.radius);
+    if (wider) setState({ radius: wider });
+  });
 
   const menu = $('#menu');
   menu.addEventListener('click', (e) => {

@@ -2,12 +2,23 @@
 
 A functional prototype for a **Cartography / GIS** module at NID: a new map-based feature for an existing app (**Approach 2**). It adds **parking discovery** to a Google Maps–style experience, so drivers can see where to park near their destination, what it costs and whether it's full, all on the map they already use.
 
-> **Student concept.** Not affiliated with or endorsed by Google. All prices, capacities and availability are **sample data**.
+> **Student concept.** Not affiliated with or endorsed by Google. Parking **locations are real** (OpenStreetMap); prices and availability are **sample data**.
 
-**Study area:** Connaught Place, New Delhi
-**Current iteration:** 1: Discover → Filter → Details
+**Live prototype:** <https://swatis-ux.github.io/Google-map-parking/>
+**Study area:** Delhi (≈ 35 × 39 km, 658 parking lots)
+**Current iteration:** 2: City-wide data + search radius
 
 ---
+
+## What iteration 2 adds
+
+| Feature | How it works |
+|---|---|
+| **City-wide parking** | 634 real OpenStreetMap parking locations across Delhi, plus the 24 Connaught Place lots from iteration 1 |
+| **Search radius** | A chip lets people choose **1 km, 1.5 km or 2 km**. The list shows only lots inside it; the map draws the circle |
+| **Wider context** | Lots outside the radius stay on the map, faded |
+| **More destinations** | 42 searchable places across Delhi |
+| **Honest data** | Real OSM details (name, free/paid, type, capacity) are kept; everything else is labelled sample data. Each OSM lot links back to OpenStreetMap |
 
 ## What iteration 1 does
 
@@ -19,7 +30,7 @@ A functional prototype for a **Cartography / GIS** module at NID: a new map-base
 | **Car / 2-wheeler** | One toggle changes prices, availability and which lots appear. |
 | **Filters** | Price (free, ₹20, ₹50, ₹100), Hide full, Facilities (EV, covered, accessible, 24 h, security, valet), Operator (government or private, deliberately low-key). |
 | **Sort** | Nearest, cheapest, or most spaces. |
-| **Destination search** | Type-ahead over 12 Connaught Place landmarks, plus a simulated "Your location". |
+| **Destination search** | Type-ahead over landmarks, plus a simulated "Your location". |
 | **Map ↔ list sync** | Hovering a card highlights its pill, and the reverse. Selecting either opens the details view and eases the camera to the lot. |
 | **Clustering** | When zoomed out, nearby lots merge into numbered clusters. Tap one to zoom in. |
 | **Responsive** | Phones get a draggable bottom sheet (peek, half, full). Desktop gets a Google Maps–style side panel. |
@@ -98,8 +109,11 @@ Google-map-parking/
 │   ├── theme.js            ← Auto / Light / Dark
 │   └── ui.js               ← small helpers (toast, icons)
 ├── data/
-│   ├── parking.geojson     ← 24 sample parking lots (edit at geojson.io)
+│   ├── parking.geojson     ← all 658 lots (GENERATED, don't edit by hand)
+│   ├── curated-cp.geojson  ← the 24 hand-made Connaught Place lots
 │   └── destinations.json   ← searchable landmarks + simulated location
+├── scripts/
+│   └── build_parking_data.py ← downloads OSM parking, adds sample values
 ├── assets/                 ← favicon, future icons and Lottie files
 └── docs/
     ├── design-decisions.md ← every design decision and who made it
@@ -112,8 +126,11 @@ Google-map-parking/
 |---|---|
 | Change a UI colour, radius or animation speed | `css/tokens.css` |
 | Change base-map colours (roads, water, parks) | `PALETTES` in `js/map-theme.js` |
-| Add, move or edit a parking lot | `data/parking.geojson`, then paste it into [geojson.io](https://geojson.io) to see it on a map |
+| Edit a Connaught Place lot | `data/curated-cp.geojson`, then rebuild (below) |
+| Refresh OSM parking or change sample prices | `scripts/build_parking_data.py`, then run `python scripts/build_parking_data.py` |
+| Change radius options | `RADII` / `DEFAULT_RADIUS` in `js/data.js` |
 | Add a searchable place | `data/destinations.json` |
+| Change the favicon | Replace `assets/icons/favicon.svg` (keep the name) |
 | Rename a filter option or facility | `MENUS` in `js/filters.js`, `FACILITIES` in `js/data.js` |
 | Change pill design | `css/map.css` (`.pill`) and `paint()` in `js/markers.js` |
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Smart Parking Discovery · Google Maps concept</title>
-  <meta name="description" content="Student concept prototype: parking discovery integrated into a Google Maps–style experience. Sample data around Connaught Place, New Delhi." />
+  <meta name="description" content="Student concept prototype: parking discovery integrated into a Google Maps–style experience. Real parking locations across Delhi from OpenStreetMap, with sample prices and availability." />
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
 
   <!-- Typeface: Google Sans Flex (UI) + Material Symbols Rounded (icons) -->
@@ -64,6 +64,11 @@
             <span class="material-symbols-rounded" aria-hidden="true">two_wheeler</span><span>2-wheeler</span>
           </button>
         </div>
+        <button class="chip chip--menu chip--radius" data-menu="radius" aria-haspopup="true" aria-expanded="false" aria-label="Search radius">
+          <span class="material-symbols-rounded" aria-hidden="true">radar</span>
+          <span class="chip__label" id="radius-label">Within 1 km</span>
+          <span class="chip__caret material-symbols-rounded" aria-hidden="true">arrow_drop_down</span>
+        </button>
         <button class="chip chip--menu" data-menu="price" aria-haspopup="true" aria-expanded="false">
           <span class="chip__check material-symbols-rounded" aria-hidden="true">check</span>
           <span class="chip__label">Price</span>
@@ -104,9 +109,9 @@
             <div>
               <h1 class="list-header__title">Parking near <span id="dest-name">Connaught Place</span></h1>
               <p class="list-header__meta" aria-live="polite">
-                <span id="result-count" class="count">0</span> <span id="result-noun">spots</span>
+                <span id="result-count" class="count">0</span> <span id="result-noun">spots</span> <span id="result-radius">within 1 km</span>
                 <span class="dot-sep" aria-hidden="true">·</span>
-                <span class="sample-tag" title="All prices and availability are sample data">Sample data</span>
+                <span class="sample-tag" title="Locations are from OpenStreetMap; prices and availability are sample data">Sample data</span>
               </p>
             </div>
             <button class="chip chip--menu chip--small" data-menu="sort" aria-haspopup="true" aria-expanded="false">
@@ -117,11 +122,14 @@
           <ul class="results" id="results"></ul>
           <div class="empty" id="empty" hidden>
             <span class="empty__icon material-symbols-rounded" aria-hidden="true">no_crash</span>
-            <p class="empty__title">No parking matches these filters</p>
-            <p class="empty__text">Try removing a filter or searching nearby.</p>
-            <button class="btn btn--tonal" id="empty-clear">Clear filters</button>
+            <p class="empty__title" id="empty-title">No parking matches these filters</p>
+            <p class="empty__text" id="empty-text">Try removing a filter or searching nearby.</p>
+            <div class="empty__actions">
+              <button class="btn btn--filled" id="empty-widen" hidden>Show within 2 km</button>
+              <button class="btn btn--tonal" id="empty-clear">Clear filters</button>
+            </div>
           </div>
-          <p class="list-foot">Student concept · not affiliated with Google · Sample data</p>
+          <p class="list-foot">Student concept · not affiliated with Google · Locations © OpenStreetMap · Prices &amp; availability are sample data</p>
         </section>
 
         <!-- Details view (filled in by details.js) -->

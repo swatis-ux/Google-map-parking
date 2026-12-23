@@ -5,7 +5,7 @@
    ===================================================================== */
 
 import { $, $$, escapeHtml, icon, tickNumber } from './ui.js';
-import { FACILITIES, LOT_TYPES, OPERATOR_TYPES, STATUS_TEXT, formatDistance, priceText, sourceText } from './data.js';
+import { FACILITIES, LOT_TYPES, OPERATOR_TYPES, RADII, STATUS_TEXT, formatDistance, isDefaultFilters, priceText, radiusText, sourceText } from './data.js';
 
 export function statusHtml(item) {
   return `<span class="status status--${item.status}"><span class="status__dot" aria-hidden="true"></span>${STATUS_TEXT[item.status](item.info.available)}</span>`;
@@ -67,10 +67,29 @@ export function renderList(items, state, { onSelect, onHover, animate = true }) 
     ul.appendChild(li);
   });
 
-  $('#empty').hidden = items.length > 0;
   $('#dest-name').textContent = state.destination.name;
   tickNumber($('#result-count'), items.length);
   $('#result-noun').textContent = items.length === 1 ? 'spot' : 'spots';
+  $('#result-radius').textContent = `within ${radiusText(state.radius)}`;
+  renderEmpty(items.length === 0, state);
+}
+
+/* Empty state: offer a wider radius first, then clearing filters */
+function renderEmpty(isEmpty, state) {
+  $('#empty').hidden = !isEmpty;
+  if (!isEmpty) return;
+  const r = radiusText(state.radius);
+  const wider = RADII.find((m) => m > state.radius);
+  const filtered = !isDefaultFilters(state.filters);
+  $('#empty-title').textContent = filtered ? `Nothing within ${r} matches these filters` : `No parking found within ${r}`;
+  $('#empty-text').textContent =
+    wider && filtered ? 'Try a wider radius or remove a filter.'
+    : wider ? 'Try a wider radius.'
+    : filtered ? 'Try removing a filter.'
+    : 'Parking data is sparse here. Try another destination.';
+  $('#empty-widen').hidden = !wider;
+  if (wider) $('#empty-widen').textContent = `Show within ${radiusText(wider)}`;
+  $('#empty-clear').hidden = !filtered;
 }
 
 /** Skeleton cards shown briefly while results "load" for a new destination. */

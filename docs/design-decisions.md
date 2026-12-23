@@ -9,7 +9,7 @@ This file records each design decision and who made it.
 | Topic | Decision |
 |---|---|
 | App / approach | Google Maps · Approach 2 (add a new map-based feature) |
-| Study area | Connaught Place, New Delhi |
+| Study area | Connaught Place, New Delhi (expanded in iteration 2) |
 | Format | Responsive: bottom sheet on phones, side panel on desktop |
 | Iteration 1 scope | Discover → filter → details (navigation and booking come later) |
 | Vehicles | Car + two-wheeler toggle |
@@ -22,7 +22,31 @@ This file records each design decision and who made it.
 | Theme | Light + dark |
 | Repo | This folder, `Google-map-parking`, pushed to GitHub as is |
 
-## Defaults to review
+## Decided by the designer (iteration 2)
+
+| Topic | Decision |
+|---|---|
+| Study area | Expanded to most of Delhi (area "C", ≈ 35 × 39 km) |
+| Data | Real OSM parking locations; missing details filled with sample values |
+| List range | User chooses a search radius: **1 km, 1.5 km or 2 km** |
+| Unnamed lots | Shown as plain **"Parking"** (like Google Maps) |
+
+## Defaults to review (iteration 2)
+
+| Topic | Current default | Where to change |
+|---|---|---|
+| Default radius | 1 km | `DEFAULT_RADIUS` in `js/data.js` |
+| Radius control | A chip "Within 1 km ▾" right after the Car / 2-wheeler toggle, opening a 3-option menu | `index.html`, `MENUS.radius` in `js/filters.js` |
+| Radius measured as | Straight line from the destination (the circle), not walking distance | `deriveItems()` in `js/data.js` |
+| Radius on the map | Soft blue disc with a dashed edge | `radius-fill` / `radius-line` in `js/map.js` |
+| Lots outside radius | Still on the map, faded to 55% | `.pill.is-outside` in `css/map.css` |
+| Camera | Picking a destination zooms to street level; changing the radius zooms out to fit the circle | `js/app.js` |
+| Empty state | "No parking found within 1 km" + "Show within 1.5 km" button | `renderEmpty()` in `js/list.js` |
+| Sample values for OSM lots | Govt ≈ 35% when OSM has no operator; govt ₹10–30/hr, private ₹20–100/hr by lot type; 2-wheeler ≈ car ÷ 2.5; ~12% full | `scripts/build_parking_data.py` |
+| Destinations | 42 landmarks chosen to spread across Delhi | `data/destinations.json` |
+| Favicon | Placeholder drawn by Claude (blue rounded square, white "P"). Not a designer decision; replace `assets/icons/favicon.svg` | `assets/icons/favicon.svg` |
+
+## Defaults to review (iteration 1)
 
 | Topic | Current default | Where to change |
 |---|---|---|
