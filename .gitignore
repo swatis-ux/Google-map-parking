@@ -1,0 +1,9 @@
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+
+# Local Claude settings (launch.json is kept: it documents how to run the preview)
+.claude/settings.local.json

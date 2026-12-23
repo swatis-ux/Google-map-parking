@@ -1,0 +1,103 @@
+/* =====================================================================
+   MOTION
+   Keyframes and view transitions. Durations and easing curves come
+   from tokens.css (--dur-*, --ease-*).
+   ===================================================================== */
+
+/* Marker pops in with a small overshoot */
+@keyframes pill-in {
+  from { opacity: 0; transform: scale(0.3) translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Destination pin drops from above */
+@keyframes pin-drop {
+  0%   { opacity: 0; transform: translateY(-28px) scale(0.8); }
+  60%  { opacity: 1; transform: translateY(0) scale(1.05, 0.92); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* "Live" indicator pulse */
+@keyframes live-pulse {
+  0%   { transform: scale(1); opacity: 0.7; }
+  70%  { transform: scale(3); opacity: 0; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Simulated location halo */
+@keyframes me-halo {
+  0%   { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* Result cards rise in one after another */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.result.is-entering {
+  animation: card-in var(--dur-medium) var(--ease-decelerate) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Result count ticks when it changes */
+@keyframes count-tick {
+  0%   { transform: translateY(0); opacity: 1; }
+  40%  { transform: translateY(-6px); opacity: 0; }
+  41%  { transform: translateY(6px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.count.is-ticking { animation: count-tick var(--dur-medium) var(--ease-standard); }
+
+/* Menus and search suggestions scale in from their anchor */
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.94) translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+.menu:not([hidden]),
+.search__results:not([hidden]) {
+  animation: pop-in var(--dur-short) var(--ease-decelerate);
+}
+
+/* ---------- List ↔ details view transition ---------- */
+.view {
+  transition:
+    opacity var(--dur-medium) var(--ease-emphasized),
+    transform var(--dur-medium) var(--ease-emphasized),
+    visibility 0s linear var(--dur-medium);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.view--list { transform: translateX(-24px); }
+.view--details { transform: translateX(24px); }
+.view.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}

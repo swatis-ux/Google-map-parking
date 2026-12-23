@@ -1,0 +1,181 @@
+/* =====================================================================
+   MAP MARKERS
+   Price pills (parking), destination pin, simulated "you are here" dot.
+   Note: MapLibre moves the OUTER element (.pill-anchor) with a CSS
+   transform, so all our animation happens on the INNER element.
+   ===================================================================== */
+
+/* ---------- Price pill ---------- */
+.pill-anchor { z-index: 1; }
+.pill-anchor.is-raised { z-index: 4; }
+.pill-anchor.is-top { z-index: 5; }
+
+.pill {
+  --dot: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px 0 4px;
+  border-radius: var(--radius-full);
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  box-shadow: var(--shadow-2);
+  transform-origin: 50% calc(100% + 6px);
+  margin-bottom: 6px;                    /* room for the tail */
+  transition:
+    transform var(--dur-medium) var(--ease-spring),
+    background-color var(--dur-medium) var(--ease-emphasized),
+    color var(--dur-medium) var(--ease-emphasized),
+    box-shadow var(--dur-medium) var(--ease-standard),
+    opacity var(--dur-medium) var(--ease-standard);
+}
+/* Pop-in runs once; JS removes .is-entering afterwards so hover/selected
+   transforms can take over (a running animation would override them). */
+.pill.is-entering {
+  animation: pill-in var(--dur-long) var(--ease-spring) both;
+  animation-delay: var(--delay, 0ms);
+}
+/* Little tail pointing at the exact location */
+.pill::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 0 0 3px 0;
+  z-index: -1;
+  box-shadow: 2px 2px 2px rgba(60, 64, 67, 0.15);
+}
+.pill .p-glyph {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  transition: background-color var(--dur-medium), color var(--dur-medium);
+}
+.pill__price small {
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  opacity: 0.75;
+}
+.pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.pill.is-available { --dot: var(--c-available); }
+.pill.is-filling   { --dot: var(--c-filling-dot); }
+.pill.is-unknown .pill__dot { background: transparent; border: 1.5px solid var(--c-unknown); }
+.pill.is-free .pill__price { color: var(--c-free); }
+
+.pill__full { display: none; font-weight: var(--fw-medium); font-size: 12px; }
+.pill.is-full {
+  background: var(--pill-full-bg);
+  color: var(--pill-full-text);
+  box-shadow: var(--shadow-1);
+}
+.pill.is-full .p-glyph { background: var(--pill-full-text); color: var(--pill-full-bg); }
+.pill.is-full .pill__dot { display: none; }
+.pill.is-full .pill__full { display: inline; }
+.pill.is-full .pill__full::before { content: "· "; }
+.pill.is-full.is-free .pill__price { color: inherit; }
+
+/* Hover (from the map or from the list) */
+.pill:hover,
+.pill.is-hover {
+  transform: scale(1.08);
+  box-shadow: var(--shadow-3);
+}
+
+/* Selected: fills with the primary colour and lifts */
+.pill.is-selected {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  transform: translateY(-4px) scale(1.14);
+  box-shadow: var(--shadow-3);
+}
+.pill.is-selected .p-glyph { background: var(--c-on-primary); color: var(--c-primary); }
+.pill.is-selected .pill__price,
+.pill.is-selected.is-free .pill__price { color: inherit; }
+.pill.is-selected .pill__dot { box-shadow: 0 0 0 1.5px var(--c-on-primary); }
+
+/* Filtered out: shrink and fade instead of vanishing */
+.pill.is-hidden {
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  transition-timing-function: var(--ease-accelerate);
+}
+
+/* ---------- Destination pin ---------- */
+.dest-marker {
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.dest-marker__pin {
+  width: 27px;
+  height: 40px;
+  transform-origin: 50% 100%;
+  animation: pin-drop 600ms var(--ease-spring) both;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+.dest-marker__pin path { fill: var(--c-pin); }
+.dest-marker__label {
+  position: absolute;
+  left: 30px;
+  bottom: 16px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  color: var(--c-pin);
+  white-space: nowrap;
+  text-shadow:
+    -1.5px -1.5px 0 var(--c-surface), 1.5px -1.5px 0 var(--c-surface),
+    -1.5px 1.5px 0 var(--c-surface), 1.5px 1.5px 0 var(--c-surface);
+  animation: fade-in var(--dur-medium) var(--ease-standard) 250ms both;
+}
+
+/* ---------- Simulated "you are here" dot ---------- */
+.me-dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4285f4;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.me-dot::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: rgba(66, 133, 244, 0.2);
+  animation: me-halo 2.4s var(--ease-standard) infinite;
+  z-index: -1;
+}
+
+/* ---------- MapLibre built-ins ---------- */
+.maplibregl-ctrl-attrib {
+  font-family: var(--font-ui);
+  font-size: 10px;
+}
+[data-theme="dark"] .maplibregl-ctrl-attrib {
+  background: rgba(32, 33, 36, 0.7) !important;
+  color: #bdc1c6;
+}
+[data-theme="dark"] .maplibregl-ctrl-attrib a { color: #bdc1c6; }
+[data-theme="dark"] .maplibregl-ctrl-attrib-button { filter: invert(1); }
+.maplibregl-canvas:focus-visible { outline: 2px solid var(--c-primary); outline-offset: -2px; }

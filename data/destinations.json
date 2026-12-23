@@ -1,0 +1,18 @@
+{
+  "_comment": "Searchable destinations for the prototype. Coordinates are [longitude, latitude] from OpenStreetMap / Nominatim. The first entry is the default destination.",
+  "destinations": [
+    { "id": "cp", "name": "Connaught Place", "subtitle": "Rajiv Chowk, New Delhi", "icon": "location_city", "coords": [77.21971, 28.63280] },
+    { "id": "palika", "name": "Palika Bazaar", "subtitle": "Radial Road 1, Connaught Place", "icon": "storefront", "coords": [77.21892, 28.63076] },
+    { "id": "janpath", "name": "Janpath Market", "subtitle": "Janpath, Connaught Place", "icon": "shopping_bag", "coords": [77.21890, 28.62906] },
+    { "id": "regal", "name": "Regal Building", "subtitle": "Sansad Marg, Connaught Place", "icon": "theaters", "coords": [77.21711, 28.62968] },
+    { "id": "jantar", "name": "Jantar Mantar", "subtitle": "Sansad Marg, New Delhi", "icon": "account_balance", "coords": [77.21662, 28.62718] },
+    { "id": "hanuman", "name": "Hanuman Mandir", "subtitle": "Baba Kharak Singh Marg", "icon": "temple_hindu", "coords": [77.21401, 28.63042] },
+    { "id": "shankar", "name": "Shankar Market", "subtitle": "Connaught Place", "icon": "storefront", "coords": [77.22374, 28.63397] },
+    { "id": "barakhamba", "name": "Barakhamba Road", "subtitle": "Near Barakhamba metro", "icon": "apartment", "coords": [77.22440, 28.63000] },
+    { "id": "baoli", "name": "Agrasen ki Baoli", "subtitle": "Hailey Road, New Delhi", "icon": "museum", "coords": [77.22501, 28.62602] },
+    { "id": "bangla", "name": "Gurudwara Bangla Sahib", "subtitle": "Ashoka Road, New Delhi", "icon": "place_item", "coords": [77.20942, 28.62523] },
+    { "id": "gole", "name": "Gole Market", "subtitle": "Peshwa Road, New Delhi", "icon": "storefront", "coords": [77.20560, 28.63375] },
+    { "id": "mandi", "name": "Mandi House", "subtitle": "Sikandra Road, New Delhi", "icon": "theater_comedy", "coords": [77.23420, 28.62561] }
+  ],
+  "simulated_location": { "name": "Your location (simulated)", "subtitle": "Rajiv Chowk metro, Gate 7", "coords": [77.21900, 28.63350] }
+}

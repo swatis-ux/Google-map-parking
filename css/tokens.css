@@ -1,0 +1,151 @@
+/* =====================================================================
+   DESIGN TOKENS
+   Every colour, size, radius, shadow and motion value lives here.
+   Change a value once and the whole prototype follows.
+   ===================================================================== */
+
+:root {
+  /* ---------- Brand palette (Google Maps–inspired) ---------- */
+  --blue-600: #1a73e8;   /* primary action, selected marker */
+  --blue-700: #1967d2;
+  --blue-100: #d2e3fc;
+  --blue-50:  #e8f0fe;
+  --green-700: #188038;  /* available, "Free" */
+  --green-50:  #e6f4ea;
+  --amber-700: #b06000;  /* filling up (text) */
+  --amber-500: #f9ab00;  /* filling up (dot) */
+  --amber-50:  #fef7e0;
+  --red-600:   #d93025;  /* destination pin */
+  --grey-900: #202124;
+  --grey-800: #3c4043;
+  --grey-700: #5f6368;
+  --grey-500: #9aa0a6;
+  --grey-300: #dadce0;
+  --grey-200: #e8eaed;
+  --grey-100: #f1f3f4;
+  --grey-50:  #f8f9fa;
+  --white: #ffffff;
+
+  /* ---------- Typography ---------- */
+  --font-ui: "Google Sans Flex", "Google Sans", Roboto, "Segoe UI", system-ui, sans-serif;
+  --fs-title-l: 22px;   /* details title */
+  --fs-title-m: 18px;   /* panel title */
+  --fs-body-l: 16px;
+  --fs-body-m: 14px;    /* default UI text */
+  --fs-label: 13px;
+  --fs-caption: 12px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* ---------- Shape ---------- */
+  --radius-xs: 4px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* ---------- Spacing (4px grid) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* ---------- Layout ---------- */
+  --panel-width: 408px;
+  --search-height: 48px;
+  --tap-min: 44px;
+
+  /* ---------- Motion (Material 3 easing) ---------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* small overshoot for pops */
+  --dur-short: 150ms;
+  --dur-medium: 300ms;
+  --dur-long: 500ms;
+}
+
+/* ---------- LIGHT THEME (semantic roles) ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --c-surface: var(--white);
+  --c-surface-dim: var(--grey-50);
+  --c-surface-variant: var(--grey-100);
+  --c-on-surface: var(--grey-900);
+  --c-on-surface-variant: var(--grey-700);
+  --c-outline: var(--grey-300);
+  --c-outline-soft: var(--grey-200);
+  --c-primary: var(--blue-600);
+  --c-on-primary: var(--white);
+  --c-primary-container: var(--blue-50);
+  --c-on-primary-container: var(--blue-700);
+  --c-free: var(--green-700);
+  --c-available: var(--green-700);
+  --c-available-bg: var(--green-50);
+  --c-filling: var(--amber-700);
+  --c-filling-dot: var(--amber-500);
+  --c-filling-bg: var(--amber-50);
+  --c-full: var(--grey-700);
+  --c-full-bg: var(--grey-200);
+  --c-unknown: var(--grey-500);
+  --c-pin: var(--red-600);
+  --c-scrim: rgba(32, 33, 36, 0.32);
+  --c-skeleton: var(--grey-200);
+  --c-skeleton-shine: var(--grey-50);
+
+  /* Price pill markers */
+  --pill-bg: var(--white);
+  --pill-text: var(--grey-900);
+  --pill-p-bg: var(--blue-600);
+  --pill-full-bg: #eceef0;
+  --pill-full-text: #80868b;
+
+  --shadow-1: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --shadow-2: 0 1px 2px rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
+  --shadow-3: 0 4px 8px 3px rgba(60, 64, 67, 0.15), 0 1px 3px rgba(60, 64, 67, 0.3);
+}
+
+/* ---------- DARK THEME ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-surface: #202124;
+  --c-surface-dim: #1b1c1e;
+  --c-surface-variant: #2d2f31;
+  --c-on-surface: #e8eaed;
+  --c-on-surface-variant: #bdc1c6;
+  --c-outline: #5f6368;
+  --c-outline-soft: #3c4043;
+  --c-primary: #8ab4f8;
+  --c-on-primary: #202124;
+  --c-primary-container: #1f3760;
+  --c-on-primary-container: #d2e3fc;
+  --c-free: #81c995;
+  --c-available: #81c995;
+  --c-available-bg: #1e3a2b;
+  --c-filling: #fdd663;
+  --c-filling-dot: #fdd663;
+  --c-filling-bg: #3d3416;
+  --c-full: #9aa0a6;
+  --c-full-bg: #3c4043;
+  --c-unknown: #80868b;
+  --c-pin: #f28b82;
+  --c-scrim: rgba(0, 0, 0, 0.5);
+  --c-skeleton: #3c4043;
+  --c-skeleton-shine: #4a4e52;
+
+  --pill-bg: #303134;
+  --pill-text: #e8eaed;
+  --pill-p-bg: #8ab4f8;
+  --pill-full-bg: #2a2b2e;
+  --pill-full-text: #80868b;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 4px 8px 3px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.6);
+}

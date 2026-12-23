@@ -1,0 +1,211 @@
+/* =====================================================================
+   BASE + LAYOUT
+   Phone layout first (bottom sheet), then the desktop layout
+   (side panel) from 768px wide.
+   ===================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: var(--fs-body-m);
+  color: var(--c-on-surface);
+  background: var(--c-surface-dim);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] { display: none !important; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:disabled { cursor: default; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
+
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  font-variation-settings: "FILL" 0;
+  user-select: none;
+  flex: none;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- App shell ---------- */
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Top bar (phone) ---------- */
+.topbar {
+  position: absolute;
+  z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + var(--space-3));
+  left: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  pointer-events: none;           /* let the map receive drags between controls */
+}
+.topbar > * { pointer-events: auto; }
+
+/* ---------- Panel = bottom sheet (phone) ---------- */
+.panel {
+  position: absolute;
+  z-index: 15;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(100% - 118px);     /* leaves room for search + chips */
+  display: flex;
+  flex-direction: column;
+  background: var(--c-surface);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--shadow-3);
+  transform: translateY(var(--sheet-y, 50%));
+  will-change: transform;
+  touch-action: none;
+}
+.panel.is-animating {
+  transition: transform var(--dur-long) var(--ease-emphasized);
+}
+
+.panel__handle {
+  flex: none;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+}
+.panel__handle span {
+  width: 32px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--c-outline);
+}
+
+.panel__views {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+}
+.view {
+  grid-area: 1 / 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+}
+
+/* ---------- Map controls (phone: right side, under the chips) ---------- */
+.map-controls {
+  position: absolute;
+  z-index: 10;
+  right: var(--space-3);
+  top: calc(env(safe-area-inset-top, 0px) + 124px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+.map-controls .zoom { display: none; }  /* pinch to zoom on phones */
+
+/* Phones: the note sits at the end of the results list (see .list-foot) */
+.concept-note {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  font-size: 11px;
+  color: var(--c-on-surface-variant);
+  background: color-mix(in srgb, var(--c-surface) 80%, transparent);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+
+/* =====================================================================
+   DESKTOP (≥ 768px): side panel on the left, chips float over the map
+   ===================================================================== */
+@media (min-width: 768px) {
+  .topbar {
+    top: var(--space-4);
+    left: var(--space-4);
+    right: var(--space-4);
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .search {
+    flex: 0 0 calc(var(--panel-width) - 2 * var(--space-4));
+  }
+  .chips { flex: 1; min-width: 0; padding-left: var(--space-2); }
+
+  .panel {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: var(--panel-width);
+    height: auto;
+    border-radius: 0;
+    transform: none !important;
+    box-shadow: var(--shadow-2);
+    padding-top: calc(var(--space-4) * 2 + var(--search-height));
+    touch-action: auto;
+  }
+  .panel__handle { display: none; }
+
+  .map-controls {
+    top: auto;
+    bottom: var(--space-6);
+    right: var(--space-4);
+  }
+  .map-controls .zoom { display: flex; }
+
+  .list-foot { display: none; }
+  .concept-note {
+    display: block;
+    top: auto;
+    left: calc(var(--panel-width) + var(--space-3));
+    bottom: var(--space-2);
+  }
+}
